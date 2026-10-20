@@ -1,6 +1,6 @@
 const loadScene = () => {
-  import('/static/js/future-scene.js?v=20260618-lazy-scene').catch(() => {
-    // The static hero remains usable if WebGL or the module fetch fails.
+  import('/static/js/future-scene.js?v=20261020-click-feeding').catch(() => {
+    // The static hero remains usable if the canvas or module is unavailable.
   });
 };
 

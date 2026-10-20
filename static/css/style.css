@@ -2804,3 +2804,32 @@ footer {
   }
   .profile-picture { width: 90px; height: 90px; }
 }
+
+/* Introduction over the boids background. */
+.boids-hero { min-height: 440px; padding-top: 110px; }
+.hero-layout { display: block; }
+.boids-hero .hero-inner { align-items: flex-start; gap: 22px; }
+.boids-hero .profile-picture { width: 76px; height: 76px; margin-top: 5px; }
+.boids-hero h1 { font-size: clamp(2.2rem, 3.6vw, 3.2rem); letter-spacing: -0.045em; }
+.boids-hero .hero-bio { font-size: 1rem; font-weight: 400; line-height: 1.9; margin-top: 12px; display: block; }
+.boids-hero .hero-bio > img { display: none; }
+.hero-aside { color: #acb5c5; }
+.content-view { scroll-margin-top: 85px; }
+body.editorial-mode .hero-layout { display: none; }
+@media (max-width: 768px) {
+  .boids-hero { padding: 95px 0 30px; min-height: auto; }
+  .boids-hero .hero-inner { align-items: center; gap: 14px; }
+  .boids-hero .hero-bio { margin-top: 8px; }
+  .boids-hero .hero-nav { display: flex; width: fit-content; margin: 24px auto 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boids-hero .profile-picture { animation: none; }
+}
+
+.fish-feeding { position: absolute; right: max(24px, calc((100vw - 1100px) / 2)); top: 100px; z-index: 20; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+#fish-feed-status { max-width: 210px; color: #a4bdcb; font-size: 11px; text-align: right; }
+body.editorial-mode .fish-feeding, .fish-feeding[hidden] { display: none; }
+@media (max-width: 768px) {
+  .boids-hero { flex-direction: column; }
+  .fish-feeding { position: relative; top: auto; right: auto; align-self: flex-end; margin: 0 24px 20px; }
+}

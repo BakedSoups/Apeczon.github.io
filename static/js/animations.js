@@ -103,6 +103,7 @@
       }
 
       document.body.classList.toggle('editorial-mode', enteringEditorial);
+      document.querySelector('.fish-feeding')?.toggleAttribute('hidden', enteringEditorial);
       document.body.classList.toggle('blog-door-transition', changingEditorialState);
 
       document.querySelectorAll('.hero-nav-link[data-view]').forEach(item => {

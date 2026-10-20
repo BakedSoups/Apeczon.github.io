@@ -51,7 +51,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="/static/css/style.css?v=20261020-click-feed" />
 </head>
 
 <body>
@@ -64,10 +64,14 @@
     </div>
   </header>
 
-  <section class="hero">
+  <section class="hero boids-hero">
     <div id="future-scene" aria-hidden="true"></div>
     <div class="hero-shade"></div>
+    <div class="fish-feeding">
+      <span id="fish-feed-status" role="status">Click or tap the water to feed the fish</span>
+    </div>
     <div class="container">
+      <div class="hero-layout">
       <div class="hero-inner">
         <div class="profile-picture">
           <img src="/static/images/alex-profile-dog.webp" alt="Alex Peczon holding his dog" width="320" height="427" decoding="async" fetchpriority="high" />
@@ -75,12 +79,10 @@
         <div class="hero-content">
           <h1><span class="typing-text">Hey, I'm </span><span class="gradient-text">Alex</span></h1>
           <p class="hero-subtitle hero-bio">
-            <span>Software engineer. I dabble in data tools, search, games, NLP, and web systems. I like Go a lot.</span>
+            <span>I build data tools, search engines, and games.<br><span class="hero-aside">Usually in Go. Sometimes useful.</span></span>
             <img src="/static/images/go-gopher.svg" alt="Go gopher" loading="lazy" data-go-emote data-go-src="/static/images/go-gopher.svg" data-boom-src="/static/images/boom-explosion.gif" />
           </p>
-          <div class="hero-metrics" aria-label="Personal tags">
-            <span><strong>Builds:</strong> data tools, games, search</span>
-          </div>
+
           <div class="resume-links" aria-label="Resume downloads">
             <a href="/static/resumes/Alex_Peczon_SWE.pdf" target="_blank" rel="noopener">
               <i class="fa-solid fa-file-lines"></i>
@@ -95,6 +97,7 @@
           </ul>
         </div>
       </div>
+      </div>
       <nav class="hero-nav" aria-label="Portfolio sections">
         <button class="hero-nav-link active" type="button" data-view="experience">Experience</button>
         <button class="hero-nav-link" type="button" data-view="projects">Projects</button>
@@ -106,8 +109,8 @@
   <main class="container">
     <div class="content-wrapper">
       <section class="section content-view active" id="experience" data-view-panel="experience">
-        <h2 class="section-title" classes="add reveal:0.2s">Data Systems, NLP, and Product Engineering</h2>
-        <p class="section-intro">Experience building full stack platforms, ETL workflows, retrieval systems, and applied NLP tools that turn messy operational data into useful products.</p>
+        <h2 class="section-title" classes="add reveal:0.2s">Where I’ve been building</h2>
+        <p class="section-intro">The teams I’ve worked with, and what we made together.</p>
         <div class="experience-timeline">
           {% for exp in experiences %}
           <div class="experience-card" classes="add fade-up:{{ loop.index0 * 0.15 }}s">
@@ -318,7 +321,7 @@
     </div>
   </footer>
 
-  <script type="module" src="/static/js/future-scene-loader.js?v=20260618-lazy-scene"></script>
-  <script src="/static/js/animations.js?v=20260719-gopher-swarm"></script>
+  <script type="module" src="/static/js/future-scene-loader.js?v=20261020-click-feeding"></script>
+  <script src="/static/js/animations.js?v=20261020-click-feed"></script>
 </body>
 </html>
