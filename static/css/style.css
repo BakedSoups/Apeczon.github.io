@@ -495,11 +495,15 @@ header.scrolled {
   max-width: 760px;
 }
 
-/* ═══ PROJECT ROWS ═══ */
+/* ═══ PROJECT GRID ═══ */
+main.container:has(#projects.active) {
+  max-width: 1520px;
+}
+
 .projects-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 2.5rem;
   margin-top: 1.45rem;
   max-height: none;
   overflow: visible;
@@ -514,8 +518,10 @@ header.scrolled {
   transition: background 0.25s ease, border-color 0.25s ease;
   cursor: default;
   display: grid;
-  grid-template-columns: minmax(540px, 0.64fr) 1fr;
-  gap: 2.1rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-width: 0;
+  gap: 1.1rem;
   min-height: 0;
   padding: 2.25rem 0;
   border: 0;
@@ -2575,8 +2581,11 @@ footer {
 
 /* ═══ RESPONSIVE ═══ */
 @media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .project-card {
-    grid-template-columns: minmax(420px, 0.58fr) 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
   }
   .persona-vector-grid {
@@ -2666,6 +2675,7 @@ footer {
     grid-template-columns: 1fr;
   }
   .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.7rem;
     margin-top: 0.9rem;
   }
