@@ -51,7 +51,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/css/style.css?v=20261020-project-grid-3" />
+  <link rel="stylesheet" href="/static/css/style.css?v=20261221-gifs" />
 </head>
 
 <body>
@@ -197,13 +197,7 @@
                classes="add fade-up:{{ loop.index0 * 0.1 }}s">
             <div class="project-media">
               <div class="project-image" data-media-stage>
-                {% if project.video and not project.media %}
-                <video muted loop playsinline preload="none" poster="{{ project.image }}" aria-label="{{ project.title }} demo" data-lazy-video>
-                  <source data-src="{{ project.video }}" type="video/mp4" />
-                </video>
-                {% else %}
                 <img src="{{ project.image }}" alt="{{ project.title }}" loading="lazy" />
-                {% endif %}
                 {% if "Go" in project.tools %}
                 <img class="project-go-emote" src="/static/images/go-gopher.svg" alt="Go project" loading="lazy" data-go-emote data-go-src="/static/images/go-gopher.svg" data-boom-src="/static/images/boom-explosion.gif" />
                 {% endif %}
@@ -229,13 +223,11 @@
                 {% for item in project.media %}
                 <button class="project-media-option{% if loop.first %} active{% endif %}"
                         type="button"
-                        data-media-type="{{ item.type }}"
                         data-media-src="{{ item.src }}"
-                        data-media-poster="{{ item.poster or project.image }}"
                         data-media-alt="{{ project.title }} {{ item.label }}">
-                  <img src="{{ item.thumbnail or item.poster or item.src }}" alt="" loading="lazy" />
+                  <img src="{{ item.thumbnail or item.src }}" alt="" loading="lazy" />
                   <span>{{ item.label }}</span>
-                  {% if item.type == "video" %}
+                  {% if item.src.endswith('.gif') %}
                   <i class="fa-solid fa-play"></i>
                   {% endif %}
                 </button>
@@ -258,6 +250,12 @@
                   <span>{{ link.label }}</span>
                 </a>
                 {% endfor %}
+                {% if project.video %}
+                <a class="project-link" href="{{ project.video }}" target="_blank" rel="noopener">
+                  <i class="fa-solid fa-video"></i>
+                  <span>Watch Full Demo</span>
+                </a>
+                {% endif %}
               </div>
             </div>
           </div>
@@ -322,6 +320,6 @@
   </footer>
 
   <script type="module" src="/static/js/future-scene-loader.js?v=20261020-click-feeding"></script>
-  <script src="/static/js/animations.js?v=20261020-click-feed"></script>
+  <script src="/static/js/animations.js?v=20261221-gifs"></script>
 </body>
 </html>

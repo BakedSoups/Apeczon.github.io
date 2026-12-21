@@ -44,50 +44,6 @@
     });
   });
 
-  // ── Lazy video playback ──
-  function loadLazyVideo(video, shouldPlay = false) {
-    const source = video.querySelector('source[data-src]');
-    if (source) {
-      source.src = source.dataset.src;
-      source.removeAttribute('data-src');
-      video.load();
-    }
-
-    if (shouldPlay) {
-      video.muted = true;
-      video.play().catch(() => {
-        // Some browsers wait for the first user gesture before autoplay.
-      });
-    }
-  }
-
-  const lazyVideoObserver = 'IntersectionObserver' in window
-    ? new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        const video = entry.target;
-        if (!(video instanceof HTMLVideoElement)) return;
-
-        if (entry.isIntersecting) {
-          loadLazyVideo(video, true);
-        } else {
-          video.pause();
-        }
-      });
-    }, { threshold: 0.22, rootMargin: '260px 0px' })
-    : null;
-
-  function observeLazyVideos(scope = document) {
-    scope.querySelectorAll('video').forEach(video => {
-      video.muted = true;
-      video.preload = 'none';
-      if (lazyVideoObserver) {
-        lazyVideoObserver.observe(video);
-      } else {
-        loadLazyVideo(video, false);
-      }
-    });
-  }
-
   document.querySelectorAll('.hero-nav-link[data-view]').forEach(button => {
     button.addEventListener('click', () => {
       const view = button.dataset.view;
@@ -132,8 +88,6 @@
       }
     });
   });
-
-  observeLazyVideos();
 
   if (document.querySelector('#blog.content-view.active')) {
     document.body.classList.add('editorial-mode');
@@ -340,45 +294,13 @@
   // ── Project media switchers ──
   document.querySelectorAll('.project-media-options').forEach(options => {
     const media = options.closest('.project-media');
-    const stage = media?.querySelector('[data-media-stage]');
-    if (!stage) return;
+    const image = media?.querySelector('[data-media-stage] > img:first-child');
+    if (!image) return;
 
     options.querySelectorAll('.project-media-option').forEach(option => {
       option.addEventListener('click', () => {
-        const type = option.dataset.mediaType;
-        const src = option.dataset.mediaSrc;
-        const poster = option.dataset.mediaPoster;
-        const alt = option.dataset.mediaAlt || '';
-        if (!type || !src) return;
-
-        const badges = stage.querySelector('.project-badges');
-        stage.querySelector('img, video')?.remove();
-
-        if (type === 'video') {
-          const video = document.createElement('video');
-          video.controls = true;
-          video.muted = true;
-          video.loop = true;
-          video.playsInline = true;
-          video.preload = 'none';
-          video.poster = poster || '';
-          video.dataset.lazyVideo = '';
-          video.setAttribute('aria-label', alt);
-
-          const source = document.createElement('source');
-          source.dataset.src = src;
-          source.type = 'video/mp4';
-          video.appendChild(source);
-          stage.prepend(video);
-          observeLazyVideos(stage);
-        } else {
-          const image = document.createElement('img');
-          image.src = src;
-          image.alt = alt;
-          stage.prepend(image);
-        }
-
-        if (badges) stage.appendChild(badges);
+        image.src = option.dataset.mediaSrc;
+        image.alt = option.dataset.mediaAlt || '';
         options.querySelectorAll('.project-media-option').forEach(item => {
           item.classList.toggle('active', item === option);
         });

@@ -50,7 +50,7 @@
       "title": "nextsteamgame.com",
       "description": "A Steam similarity tool for people who want control over why two games are considered similar.",
       "long_description": "A semantic Steam recommender for 80,000+ games built around the idea that games should match by what they are, not only by player overlap. The pipeline filters up to 2,000 reviews per game, classifies useful review pools with ModernBERT, extracts identity tags and focus vectors, canonicalizes noisy generated tags, then precomputes candidate relationships so users can rerank recommendations by soundtrack, setting, mechanics, narrative, pacing, and vibe.",
-      "image": "/static/images/446267084-5f2c0604-38f6-497f-ab21-1363ce99a627.png",
+      "image": "/static/images/nextsteamgame-preview.gif",
       "video": "/static/videos/steam_rec_demo_silent.mp4",
       "badge": "Live",
       "github_stars_repo": "BakedSoups/Steam_Reccomender",
@@ -86,7 +86,7 @@
       "title": "Package Panic",
       "description": "A live factory arcade and tower defense browser game about sorting packages before the belts overwhelm the warehouse.",
       "long_description": "A closed source live browser game where players place and upgrade machines, react to special package types, build combos, survive boss events, and send pressure in versus matches. The client is written in Go and compiled to WebAssembly with Ebitengine style canvas rendering, while static web assets, account UI, chat, audio, and deployment glue live in vanilla HTML, CSS, and TypeScript. Supabase stores account and leaderboard data, and SpacetimeDB powers PvP matchmaking, friend invites, package send events, player state sync, open lobby chat logs, and moderated realtime chat.",
-      "image": "/static/images/packagepanic-preview.jpg",
+      "image": "/static/images/packagepanic-preview.gif",
       "video": "/static/videos/packagepanic.mp4",
       "badge": "Live Game",
       "tools": [
@@ -114,7 +114,7 @@
       "title": "ebitdock",
       "description": "A Go native dev orchestrator for Ebitengine WebAssembly games that brings builds, services, ports, logs, and dashboards into one repeatable flow.",
       "long_description": "A Go native development orchestrator for Ebitengine browser games. ebitdock builds the Ebitengine WASM target, starts a Docker Compose stack, serves the browser client, watches files, and exposes a local dashboard for ports, logs, build status, and service health. It keeps the game code, HTML shell, JS bridge, assets, APIs, and databases inside the project while owning the orchestration around them, including optional backend presets like Nakama and live service examples using APIs, realtime services, admin tools, Postgres, and SpacetimeDB.",
-      "image": "/static/images/ebitdock-preview.jpg",
+      "image": "/static/images/ebitdock-preview.gif",
       "video": "/static/videos/ebitdock_dev.mp4",
       "badge": "Open Source",
       "tools": [
@@ -203,10 +203,9 @@
           "thumbnail": "/static/images/superlinked_post.jpeg"
         },
         {
-          "label": "Demo",
-          "type": "video",
-          "src": "/static/videos/superlinked_wine_sie_demo_silent.mp4",
-          "poster": "/static/images/superlinked_post.jpeg",
+          "label": "Preview",
+          "type": "image",
+          "src": "/static/images/superlinked-wine-preview.gif",
           "thumbnail": "/static/images/superlinked-wine-preview.jpg"
         }
       ],
@@ -252,7 +251,7 @@
       "title": "Maldemic Simulator",
       "description": "A public health simulator built to make disease models easier for non researchers to see, question, and understand.",
       "long_description": "We built Maldemic to help close the gap between researchers and the public. Disease models can feel locked behind papers and equations, so we turned SIR dynamics and Markov chain mobility into a 3D globe people can watch, question, and reason about. Python computes the stochastic population transitions, then Godot makes the spread visible for public education.",
-      "image": "/static/images/maldemic_final.gif",
+      "image": "/static/images/maldemic-preview.gif",
       "video": "/static/videos/maldemic_demo_silent.mp4",
       "badge": "2nd Place",
       "tools": [
@@ -391,10 +390,9 @@
           "thumbnail": "/static/images/hyperrosen.png"
         },
         {
-          "label": "Demo",
-          "type": "video",
-          "src": "/static/videos/hyperrosen_demo_silent.mp4",
-          "poster": "/static/images/hyperrosen2.jpg",
+          "label": "Preview",
+          "type": "image",
+          "src": "/static/images/hyperrosen-preview.gif",
           "thumbnail": "/static/images/hyperrosen.png"
         }
       ]
@@ -405,6 +403,7 @@
       "description": "A one day GDC game jam build that turned a tiny cake crossing the street into a playable demo people could try on the floor.",
       "long_description": "A fast game jam pitch: make a tiny character readable, charming, and playable in a single day. We built and demoed Cake Walk at GDC Festival of Gaming with Keriya Son on 3D, Angie Peczon on art, Eric Taylor on shaders, and Ilce Perez on music.",
       "image": "/static/images/cakewalk_demo_image.png",
+      "video": "/static/videos/cake_walk_demo_in_gdc.mp4",
       "badge": "GDC Jam",
       "brand_icon": "/static/images/gdc_icon.webp",
       "brand_alt": "GDC",
@@ -422,10 +421,9 @@
           "thumbnail": "/static/images/presenting_cakewalk.webp"
         },
         {
-          "label": "Demo",
-          "type": "video",
-          "src": "/static/videos/cake_walk_demo_in_gdc.mp4",
-          "poster": "/static/images/cakewalk_demo_image.png",
+          "label": "Preview",
+          "type": "image",
+          "src": "/static/images/cakewalk-preview.gif",
           "thumbnail": "/static/images/cakewalk_demo_image.png"
         }
       ],
@@ -822,7 +820,7 @@
       "date": "Hackathon Notes",
       "label": "Friends + Games",
       "label_color": "accent",
-      "content_html": "<figure class=\"post-header-image hackathon-header\"><img src=\"/static/images/hyperrosen2.jpg\" alt=\"Hyper Rosen hackathon photo\" loading=\"lazy\"/><figcaption>Working on Hyper Rosen during the hackathon.</figcaption></figure><figure class=\"post-video-feature hackathon-video\"><video muted loop playsinline preload=\"none\" poster=\"/static/images/hyperrosen.png\" data-lazy-video><source data-src=\"/static/videos/hyperrosen_demo_silent.mp4\" type=\"video/mp4\"></video><figcaption>A look around the procedural galaxy in Hyper Rosen.</figcaption></figure><p><strong>Hyper Rosen</strong> was a hackathon game I made with friends. The pitch was simple and probably too ambitious: build a procedural space game where planets, cities, enemies, and asteroid fields come from generation rules instead of hand placement.</p><h4>What we tried</h4><p>Swirled noise placed planets, procedural rules filled out the galaxy, and wave function collapse style logic helped with city layout. We got those pieces working during the hackathon, though the game still needed polish.</p><h4>One day</h4><p>Long term, I still want to make a full Mario Galaxy style procedural game from this idea: tiny planets, playful gravity, generated worlds, and a sense that the level is wrapping around you. That is probably a post college version of the project, though. The kind you build when breakfast is no longer mostly oats and coffee.</p>",
+      "content_html": "<figure class=\"post-header-image hackathon-header\"><img src=\"/static/images/hyperrosen2.jpg\" alt=\"Hyper Rosen hackathon photo\" loading=\"lazy\"/><figcaption>Working on Hyper Rosen during the hackathon.</figcaption></figure><figure class=\"post-video-feature hackathon-video\"><a href=\"/static/videos/hyperrosen_demo_silent.mp4\" target=\"_blank\" rel=\"noopener\"><img src=\"/static/images/hyperrosen-preview.gif\" alt=\"Watch the full Hyper Rosen galaxy demo\" loading=\"lazy\" /></a><figcaption>A look around the procedural galaxy in Hyper Rosen.</figcaption></figure><p><strong>Hyper Rosen</strong> was a hackathon game I made with friends. The pitch was simple and probably too ambitious: build a procedural space game where planets, cities, enemies, and asteroid fields come from generation rules instead of hand placement.</p><h4>What we tried</h4><p>Swirled noise placed planets, procedural rules filled out the galaxy, and wave function collapse style logic helped with city layout. We got those pieces working during the hackathon, though the game still needed polish.</p><h4>One day</h4><p>Long term, I still want to make a full Mario Galaxy style procedural game from this idea: tiny planets, playful gravity, generated worlds, and a sense that the level is wrapping around you. That is probably a post college version of the project, though. The kind you build when breakfast is no longer mostly oats and coffee.</p>",
       "tags": [
         "Hackathon",
         "Godot",
