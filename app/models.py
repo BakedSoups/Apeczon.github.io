@@ -7,6 +7,7 @@ import msgspec
 
 class Project(msgspec.Struct):
     slug: str
+    year: int
     title: str
     description: str
     long_description: str
@@ -22,14 +23,18 @@ class Link(msgspec.Struct):
     icon: str  # Font Awesome class
 
 
-class Experience(msgspec.Struct):
-    company: str
-    logo: str
+class Position(msgspec.Struct):
     role: str
     duration: str
-    location: str
     details: list[str]
+
+
+class Experience(Position):
+    company: str
+    logo: str
+    location: str
     tech: list[str]
+    previous_roles: list[Position] = []
 
 
 class BlogPost(msgspec.Struct):

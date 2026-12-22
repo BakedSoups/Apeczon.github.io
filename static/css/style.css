@@ -495,6 +495,40 @@ header.scrolled {
   max-width: 760px;
 }
 
+/* ═══ EXPERIENCE AND PROJECT TIMELINES ═══ */
+.timeline {
+  --timeline-gap: clamp(1rem, 2.5vw, 2rem);
+  margin: 1.5rem 0 0 0.4rem;
+  border-left: 1px solid #454545;
+  padding-left: var(--timeline-gap);
+}
+
+.experience-header,
+.project-year-heading {
+  position: relative;
+}
+
+.experience-header::before,
+.project-year-heading::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--timeline-gap) - 0.5px);
+  top: 0.78rem;
+  transform: translate(-50%, -50%);
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px solid var(--highlight);
+  border-radius: 50%;
+  background: var(--bg-primary);
+  box-shadow: 0 0 0 4px var(--bg-primary);
+}
+
+.experience-card:first-child .experience-header::before,
+.project-year-heading::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
 /* ═══ PROJECT GRID ═══ */
 main.container:has(#projects.active) {
   max-width: 1520px;
@@ -503,11 +537,29 @@ main.container:has(#projects.active) {
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem 2.5rem;
-  margin-top: 1.45rem;
-  max-height: none;
-  overflow: visible;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  column-gap: 2.5rem;
+  padding: 0.75rem 0 1.5rem;
+}
+
+.project-year:not(:has(.project-card:not(.filtered-out))) {
+  display: none;
+}
+
+.project-year-heading {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-year-heading::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: rgba(255, 255, 255, 0.18);
 }
 
 .project-card {
@@ -523,7 +575,7 @@ main.container:has(#projects.active) {
   min-width: 0;
   gap: 1.1rem;
   min-height: 0;
-  padding: 2.25rem 0;
+  padding: 1.5rem 0;
   border: 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   position: relative;
@@ -777,7 +829,7 @@ main.container:has(#projects.active) {
   flex-direction: column;
 }
 
-.project-title h3 {
+.project-title {
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--text-primary);
@@ -846,22 +898,15 @@ main.container:has(#projects.active) {
 
 /* ═══ EXPERIENCE LIST ═══ */
 .experience-timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  max-height: none;
-  overflow: visible;
-  position: relative;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
-  margin-top: 0.95rem;
 }
 
 .experience-card {
   display: grid;
-  grid-template-columns: minmax(210px, 0.34fr) 1fr;
+  grid-template-columns: minmax(210px, 0.34fr) minmax(0, 1fr);
   align-items: start;
-  gap: 0.8rem;
-  padding: 0.78rem 0 0.78rem 0;
+  gap: 0.75rem 1.75rem;
+  padding: 1.35rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition: background 0.25s ease, border-color 0.25s ease;
   position: relative;
@@ -880,7 +925,7 @@ main.container:has(#projects.active) {
   margin-bottom: 0;
 }
 
-.experience-title-container h3 {
+.experience-header h3 {
   font-size: 0.98rem;
   font-weight: 700;
   color: var(--text-primary);
@@ -895,15 +940,30 @@ main.container:has(#projects.active) {
   width: auto;
 }
 
+.experience-position + .experience-position {
+  margin-top: 1rem;
+}
+
+.experience-role-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  margin-bottom: 0.45rem;
+}
+
 .experience-role {
-  font-size: 0.84rem;
+  font-size: 0.95rem;
   color: var(--accent);
-  font-weight: 500;
-  line-height: 1.22;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .experience-duration {
-  font-size: 0.74rem;
+  font-size: 0.8rem;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
   color: var(--text-secondary);
   background: transparent;
   padding: 0;
@@ -928,15 +988,15 @@ main.container:has(#projects.active) {
   list-style: none;
   padding: 0;
   display: grid;
-  gap: 0.28rem;
+  gap: 0.4rem;
 }
 
 .experience-details li {
   position: relative;
   padding-left: 0.95rem;
   margin-bottom: 0;
-  line-height: 1.38;
-  font-size: 0.78rem;
+  line-height: 1.55;
+  font-size: 0.875rem;
   color: var(--text-secondary);
 }
 
@@ -944,7 +1004,7 @@ main.container:has(#projects.active) {
   content: '';
   position: absolute;
   left: 0;
-  top: 0.48rem;
+  top: 0.6em;
   width: 5px;
   height: 5px;
   border-radius: 50%;
@@ -955,8 +1015,6 @@ main.container:has(#projects.active) {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-  margin-top: 0.55rem;
-  padding-top: 0;
   grid-column: 2;
 }
 
@@ -2670,8 +2728,7 @@ footer {
   }
   .projects-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.7rem;
-    margin-top: 0.9rem;
+    padding-bottom: 1rem;
   }
   .project-card {
     grid-template-columns: 1fr;
@@ -2697,7 +2754,7 @@ footer {
   .project-content {
     padding-top: 0;
   }
-  .project-title h3 {
+  .project-title {
     font-size: 0.98rem;
   }
   .project-description {
@@ -2724,9 +2781,9 @@ footer {
     padding: 0.34rem 0.5rem;
   }
   .experience-card {
-    grid-template-columns: 1fr;
-    gap: 0.42rem;
-    padding: 0.72rem 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+    padding: 1.15rem 0;
   }
   .experience-header {
     grid-column: 1;
@@ -2738,33 +2795,11 @@ footer {
   .experience-preview {
     grid-column: 1;
   }
-  .experience-title-container h3 {
-    font-size: 0.92rem;
-    line-height: 1.25;
-  }
-  .experience-role {
-    font-size: 0.79rem;
-  }
-  .experience-duration,
-  .experience-location {
-    font-size: 0.7rem;
-  }
-  .experience-details ul {
-    gap: 0.22rem;
-  }
-  .experience-details li {
-    font-size: 0.76rem;
-    line-height: 1.35;
-  }
-  .experience-details li:nth-child(n+2) {
-    display: none;
+  .experience-role-line {
+    gap: 0.15rem 0.5rem;
   }
   .tech-used {
     gap: 0.28rem;
-    margin-top: 0.45rem;
-  }
-  .tech-used .tool-tag:nth-child(n+5) {
-    display: none;
   }
   .tool-tag {
     font-size: 0.66rem;
@@ -2793,8 +2828,6 @@ footer {
   }
   .modal { flex-direction: column; max-height: 95vh; }
   .modal-media { flex-basis: auto; max-height: 40vh; }
-  .experience-header { flex-direction: column; }
-  .experience-duration { margin-top: 0.5rem; }
 }
 
 @media (max-width: 480px) {

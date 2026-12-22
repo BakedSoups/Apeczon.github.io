@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alex Peczon | Full Stack Software Engineer for Data Systems and NLP Pipelines</title>
+  <title>Alex Peczon | Search and Retrieval</title>
   <meta name="description" content="Alex Peczon is a full stack software engineer building data driven products, recommendation systems, and production NLP pipelines with React, FastAPI, Python, Go, SQL, BigQuery, AWS, and vector search." />
   <meta name="author" content="Alex Peczon" />
   <meta name="keywords" content="Alex Peczon, full stack software engineer, data systems engineer, NLP engineer, recommendation systems, production NLP pipelines, FastAPI, React, Python, Go, SQL, BigQuery, AWS Lambda, vector search" />
   <link rel="canonical" href="https://apeczon.github.io/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Alex Peczon | Full Stack Software Engineer" />
+  <meta property="og:title" content="Alex Peczon | Search and Retrieval" />
   <meta property="og:description" content="Full stack software engineer building data driven products, recommendation systems, and production NLP pipelines." />
   <meta property="og:url" content="https://apeczon.github.io/" />
   <meta property="og:image" content="https://apeczon.github.io/static/images/image0.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Alex Peczon | Full Stack Software Engineer" />
+  <meta name="twitter:title" content="Alex Peczon | Search and Retrieval" />
   <meta name="twitter:description" content="Data driven products, recommendation systems, and production NLP pipelines." />
   <meta name="twitter:image" content="https://apeczon.github.io/static/images/image0.jpg" />
   <script type="application/ld+json">
@@ -51,7 +51,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/css/style.css?v=20261221-gifs" />
+  <link rel="stylesheet" href="/static/css/style.css?v=20261221-timeline" />
 </head>
 
 <body>
@@ -79,7 +79,7 @@
         <div class="hero-content">
           <h1><span class="typing-text">Hey, I'm </span><span class="gradient-text">Alex</span></h1>
           <p class="hero-subtitle hero-bio">
-            <span>I build data tools, search engines, and games.<br><span class="hero-aside">Usually in Go. Sometimes useful.</span></span>
+            <span>I build search and retrieval systems.<br><span class="hero-aside">Usually in Go. Sometimes useful.</span></span>
             <img src="/static/images/go-gopher.svg" alt="Go gopher" loading="lazy" data-go-emote data-go-src="/static/images/go-gopher.svg" data-boom-src="/static/images/boom-explosion.gif" />
           </p>
 
@@ -111,29 +111,33 @@
       <section class="section content-view active" id="experience" data-view-panel="experience">
         <h2 class="section-title" classes="add reveal:0.2s">Where I’ve been building</h2>
         <p class="section-intro">The teams I’ve worked with, and what we made together.</p>
-        <div class="experience-timeline">
+        <div class="timeline experience-timeline">
           {% for exp in experiences %}
           <div class="experience-card" classes="add fade-up:{{ loop.index0 * 0.15 }}s">
             <div class="experience-header">
-              <div class="experience-title-container">
-                <h3>
-                  <img src="/static/images/{{ exp.logo }}" alt="{{ exp.company }}" class="company-logo" />
-                  {{ exp.company }}
-                </h3>
-                <div class="experience-role">{{ exp.role }}</div>
-              </div>
-              <div class="experience-duration">{{ exp.duration }}</div>
+              <h3>
+                <img src="/static/images/{{ exp.logo }}" alt="" class="company-logo" />
+                {{ exp.company }}
+              </h3>
               <div class="experience-location">
                 <i class="fas fa-map-marker-alt"></i>
                 <span>{{ exp.location }}</span>
               </div>
             </div>
             <div class="experience-details">
-              <ul>
-                {% for detail in exp.details %}
-                <li>{{ detail }}</li>
-                {% endfor %}
-              </ul>
+              {% for position in [exp] + (exp.previous_roles | default([])) %}
+              <div class="experience-position">
+                <div class="experience-role-line">
+                  <h4 class="experience-role">{{ position.role }}</h4>
+                  <span class="experience-duration">{{ position.duration | replace(" to ", " – ") }}</span>
+                </div>
+                <ul>
+                  {% for detail in position.details %}
+                  <li>{{ detail }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+              {% endfor %}
             </div>
             <div class="tech-used">
               {% for tech in exp.tech %}
@@ -189,75 +193,80 @@
             <p class="portfolio-query-description" data-filter-copy>All projects, no bucket applied.</p>
           </div>
         </div>
-        <div class="projects-grid" id="grid">
-          {% for project in projects %}
-          <div class="project-card"
-               data-search="{{ project.search_text }}"
-               data-buckets="{{ project.filter_buckets|join(' ') }}"
-               classes="add fade-up:{{ loop.index0 * 0.1 }}s">
-            <div class="project-media">
-              <div class="project-image" data-media-stage>
-                <img src="{{ project.image }}" alt="{{ project.title }}" loading="lazy" />
-                {% if "Go" in project.tools %}
-                <img class="project-go-emote" src="/static/images/go-gopher.svg" alt="Go project" loading="lazy" data-go-emote data-go-src="/static/images/go-gopher.svg" data-boom-src="/static/images/boom-explosion.gif" />
-                {% endif %}
-                {% if project.badge or project.brand_icon or project.github_stars_repo %}
-                <div class="project-badges">
-                  {% if project.brand_icon %}
-                  <img class="project-brand-icon" src="{{ project.brand_icon }}" alt="{{ project.brand_alt or project.title }}" loading="lazy" />
+        <div class="timeline" id="grid">
+          {% for year, year_projects in projects | groupby("year") | reverse %}
+          <div class="project-year projects-grid">
+            <h3 class="project-year-heading">{{ year }}</h3>
+            {% for project in year_projects %}
+            <div class="project-card"
+                 data-search="{{ project.search_text }}"
+                 data-buckets="{{ project.filter_buckets|join(' ') }}"
+                 classes="add fade-up:{{ loop.index0 * 0.1 }}s">
+              <div class="project-media">
+                <div class="project-image" data-media-stage>
+                  <img src="{{ project.image }}" alt="{{ project.title }}" loading="lazy" />
+                  {% if "Go" in project.tools %}
+                  <img class="project-go-emote" src="/static/images/go-gopher.svg" alt="Go project" loading="lazy" data-go-emote data-go-src="/static/images/go-gopher.svg" data-boom-src="/static/images/boom-explosion.gif" />
                   {% endif %}
-                  {% if project.badge %}
-                  <div class="project-badge">{{ project.badge }}</div>
-                  {% endif %}
-                  {% if project.github_stars_repo %}
-                  <div class="project-star-badge" data-github-stars="{{ project.github_stars_repo }}" aria-label="GitHub stars">
-                    <i class="fa-solid fa-star"></i>
-                    <span>Stars</span>
+                  {% if project.badge or project.brand_icon or project.github_stars_repo %}
+                  <div class="project-badges">
+                    {% if project.brand_icon %}
+                    <img class="project-brand-icon" src="{{ project.brand_icon }}" alt="{{ project.brand_alt or project.title }}" loading="lazy" />
+                    {% endif %}
+                    {% if project.badge %}
+                    <div class="project-badge">{{ project.badge }}</div>
+                    {% endif %}
+                    {% if project.github_stars_repo %}
+                    <div class="project-star-badge" data-github-stars="{{ project.github_stars_repo }}" aria-label="GitHub stars">
+                      <i class="fa-solid fa-star"></i>
+                      <span>Stars</span>
+                    </div>
+                    {% endif %}
                   </div>
                   {% endif %}
                 </div>
+                {% if project.media %}
+                <div class="project-media-options" aria-label="{{ project.title }} media options">
+                  {% for item in project.media %}
+                  <button class="project-media-option{% if loop.first %} active{% endif %}"
+                          type="button"
+                          data-media-src="{{ item.src }}"
+                          data-media-alt="{{ project.title }} {{ item.label }}">
+                    <img src="{{ item.thumbnail or item.src }}" alt="" loading="lazy" />
+                    <span>{{ item.label }}</span>
+                    {% if item.src.endswith('.gif') %}
+                    <i class="fa-solid fa-play"></i>
+                    {% endif %}
+                  </button>
+                  {% endfor %}
+                </div>
                 {% endif %}
               </div>
-              {% if project.media %}
-              <div class="project-media-options" aria-label="{{ project.title }} media options">
-                {% for item in project.media %}
-                <button class="project-media-option{% if loop.first %} active{% endif %}"
-                        type="button"
-                        data-media-src="{{ item.src }}"
-                        data-media-alt="{{ project.title }} {{ item.label }}">
-                  <img src="{{ item.thumbnail or item.src }}" alt="" loading="lazy" />
-                  <span>{{ item.label }}</span>
-                  {% if item.src.endswith('.gif') %}
-                  <i class="fa-solid fa-play"></i>
+              <div class="project-content">
+                <h4 class="project-title">{{ project.title }}</h4>
+                <p class="project-description">{{ project.long_description }}</p>
+                <div class="project-tools">
+                  {% for tool in project.tools %}
+                  <span class="tool-tag">{{ tool }}</span>
+                  {% endfor %}
+                </div>
+                <div class="project-links">
+                  {% for link in project.links %}
+                  <a class="project-link" href="{{ link.url }}" target="_blank" rel="noopener">
+                    <i class="{{ link.icon }}"></i>
+                    <span>{{ link.label }}</span>
+                  </a>
+                  {% endfor %}
+                  {% if project.video %}
+                  <a class="project-link" href="{{ project.video }}" target="_blank" rel="noopener">
+                    <i class="fa-solid fa-video"></i>
+                    <span>Watch Full Demo</span>
+                  </a>
                   {% endif %}
-                </button>
-                {% endfor %}
-              </div>
-              {% endif %}
-            </div>
-            <div class="project-content">
-              <div class="project-title"><h3>{{ project.title }}</h3></div>
-              <p class="project-description">{{ project.long_description }}</p>
-              <div class="project-tools">
-                {% for tool in project.tools %}
-                <span class="tool-tag">{{ tool }}</span>
-                {% endfor %}
-              </div>
-              <div class="project-links">
-                {% for link in project.links %}
-                <a class="project-link" href="{{ link.url }}" target="_blank" rel="noopener">
-                  <i class="{{ link.icon }}"></i>
-                  <span>{{ link.label }}</span>
-                </a>
-                {% endfor %}
-                {% if project.video %}
-                <a class="project-link" href="{{ project.video }}" target="_blank" rel="noopener">
-                  <i class="fa-solid fa-video"></i>
-                  <span>Watch Full Demo</span>
-                </a>
-                {% endif %}
+                </div>
               </div>
             </div>
+            {% endfor %}
           </div>
           {% endfor %}
         </div>

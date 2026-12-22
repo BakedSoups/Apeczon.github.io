@@ -2,6 +2,7 @@
   "projects": [
     {
       "slug": "bay-area-gov-jobs",
+      "year": 2025,
       "title": "Bay Area Gov Jobs",
       "description": "A public sector job search engine that helps Bay Area applicants search by the skills and experience they already have instead of obscure government job titles.",
       "long_description": "A free, open source search tool that collects Bay Area government jobs from public APIs, normalizes listings from multiple providers, and indexes them in memory for fast filtering. Its explainable ranking engine combines token frequency, skill aliases, title and department matches, and parsed experience requirements, while Leaflet maps jobs across configurable city and county boundaries.",
@@ -47,12 +48,13 @@
     },
     {
       "slug": "nextsteamgame",
+      "year": 2025,
       "title": "nextsteamgame.com",
       "description": "A Steam similarity tool for people who want control over why two games are considered similar.",
-      "long_description": "A semantic Steam recommender for 80,000+ games built around the idea that games should match by what they are, not only by player overlap. The pipeline filters up to 2,000 reviews per game, classifies useful review pools with ModernBERT, extracts identity tags and focus vectors, canonicalizes noisy generated tags, then precomputes candidate relationships so users can rerank recommendations by soundtrack, setting, mechanics, narrative, pacing, and vibe.",
+      "long_description": "Built an explainable recommendation engine for 80,000+ Steam games. The pipeline filters and scores up to 2,000 reviews per game, then uses ModernBERT to turn those reviews into weighted profiles. Players can adjust how much soundtrack, setting, gameplay, and narrative matter to each match. The site has handled 50,000+ unique game searches, and the open source project has earned 100+ GitHub stars.",
       "image": "/static/images/nextsteamgame-preview.gif",
       "video": "/static/videos/steam_rec_demo_silent.mp4",
-      "badge": "Live",
+      "badge": "Live · In Development",
       "github_stars_repo": "BakedSoups/Steam_Reccomender",
       "tools": [
         "Long term",
@@ -83,6 +85,7 @@
     },
     {
       "slug": "package-panic",
+      "year": 2025,
       "title": "Package Panic",
       "description": "A live factory arcade and tower defense browser game about sorting packages before the belts overwhelm the warehouse.",
       "long_description": "A closed source live browser game where players place and upgrade machines, react to special package types, build combos, survive boss events, and send pressure in versus matches. The client is written in Go and compiled to WebAssembly with Ebitengine style canvas rendering, while static web assets, account UI, chat, audio, and deployment glue live in vanilla HTML, CSS, and TypeScript. Supabase stores account and leaderboard data, and SpacetimeDB powers PvP matchmaking, friend invites, package send events, player state sync, open lobby chat logs, and moderated realtime chat.",
@@ -111,6 +114,7 @@
     },
     {
       "slug": "ebitdock",
+      "year": 2025,
       "title": "ebitdock",
       "description": "A Go native dev orchestrator for Ebitengine WebAssembly games that brings builds, services, ports, logs, and dashboards into one repeatable flow.",
       "long_description": "A Go native development orchestrator for Ebitengine browser games. ebitdock builds the Ebitengine WASM target, starts a Docker Compose stack, serves the browser client, watches files, and exposes a local dashboard for ports, logs, build status, and service health. It keeps the game code, HTML shell, JS bridge, assets, APIs, and databases inside the project while owning the orchestration around them, including optional backend presets like Nakama and live service examples using APIs, realtime services, admin tools, Postgres, and SpacetimeDB.",
@@ -136,6 +140,7 @@
     },
     {
       "slug": "pixaross",
+      "year": 2025,
       "title": "PixARoss",
       "description": "An open source Go and Ebitengine nonogram puzzle game prototype with DS era cozy puzzle energy.",
       "long_description": "A small open source Go and Ebitengine vertical slice for a cozy Picross style puzzle game. PixARoss loads puzzle JSON from assets, generates clues from solution art, supports fill and X mark drawing tools, drag painting, undo, reset, and reveals pixel art when a puzzle is solved. The level pipeline can generate self contained puzzle JSON from two panel spritesheets, which keeps the game data easy to extend while leaving the core puzzle loop Go native.",
@@ -160,6 +165,7 @@
     },
     {
       "slug": "usf-search-engine",
+      "year": 2024,
       "title": "USF Search Engine",
       "description": "A concurrent Go search engine that crawls the USF website, indexes pages into SQLite, and lets users search the collected content.",
       "long_description": "An open source search engine written in Go for crawling and searching the USF website. The crawler splits work across extraction workers that download pages and discover links, then database workers batch page content into SQLite. It was designed around tunable concurrency, with worker counts, batch size, and queue size exposed as parameters so the crawler can scale from hundreds of workers while keeping the local search app simple to run.",
@@ -187,6 +193,7 @@
     },
     {
       "slug": "superlinked-wine",
+      "year": 2025,
       "title": "Superlinked Wine Recommender",
       "description": "An explainable wine search demo that shows which traits made a bottle match, not just a mystery list of similar wines.",
       "long_description": "A wine recommender developed with the Superlinked team during early access to their SIE engine. It uses document processing, vector embeddings, and small model inference to explain why a result appears, whether the match came from fizz, cherry notes, body, acidity, or other wine attributes.",
@@ -248,6 +255,7 @@
     },
     {
       "slug": "maldemic",
+      "year": 2024,
       "title": "Maldemic Simulator",
       "description": "A public health simulator built to make disease models easier for non researchers to see, question, and understand.",
       "long_description": "We built Maldemic to help close the gap between researchers and the public. Disease models can feel locked behind papers and equations, so we turned SIR dynamics and Markov chain mobility into a 3D globe people can watch, question, and reason about. Python computes the stochastic population transitions, then Godot makes the spread visible for public education.",
@@ -278,6 +286,7 @@
     },
     {
       "slug": "nextchapter",
+      "year": 2024,
       "title": "Next Chapter",
       "description": "A modular RAG tool that helps reduce retirement planning noise by letting people ask questions like \"Can I retire in the Philippines?\" and see the supporting data, not just a prompt answer.",
       "long_description": "A hackathon project built to make retirement questions feel less foggy. Users can ask things like \"Can I retire in the Philippines?\" or \"How much should I start saving?\" and the system answers with retrieved context and visible data instead of pretending a prompt is a financial plan.",
@@ -310,6 +319,7 @@
     },
     {
       "slug": "antidote",
+      "year": 2024,
       "title": "Antidote Intelligence",
       "description": "A dataset inspection tool for finding poisoned or suspicious training examples before they quietly become model behavior.",
       "long_description": "An open source ML security project that treats training data as the place where model risk often starts. The system uses a multi agent analysis pipeline to inspect dataset content, generate hypotheses, and surface examples worth investigating before bad data becomes expensive behavior.",
@@ -333,6 +343,7 @@
     },
     {
       "slug": "dreamville",
+      "year": 2024,
       "title": "Dreamville",
       "description": "A Canvas task tracker that turns assignment data into urgency signals so students know what to work on next without another noisy dashboard.",
       "long_description": "A gamified Canvas LMS tracker that pulls assignments into a game loop, then scores urgency from completion patterns and difficulty signals. The useful part is turning school workflow data into a next action system students can act on without another dashboard yelling at them.",
@@ -356,6 +367,7 @@
     },
     {
       "slug": "hyperrosen",
+      "year": 2024,
       "title": "Hyper Rosen",
       "description": "A procedural galaxy prototype where planets, cities, enemies, and asteroids emerge from local generation rules instead of hand placement.",
       "long_description": "A hackathon built Godot experiment in systems that can keep expanding. Swirled Perlin noise places planets, wave function collapse handles city placement, and procedural rules create enemies and asteroids, making the project feel like a small galaxy generated from reusable data rules.",
@@ -399,6 +411,7 @@
     },
     {
       "slug": "cakewalk",
+      "year": 2025,
       "title": "Cake Walk",
       "description": "A one day GDC game jam build that turned a tiny cake crossing the street into a playable demo people could try on the floor.",
       "long_description": "A fast game jam pitch: make a tiny character readable, charming, and playable in a single day. We built and demoed Cake Walk at GDC Festival of Gaming with Keriya Son on 3D, Angie Peczon on art, Eric Taylor on shaders, and Ilce Perez on music.",
@@ -444,6 +457,7 @@
     },
     {
       "slug": "oldman",
+      "year": 2023,
       "title": "Old Man Climbs",
       "description": "A weekend game jam climber that taught me the first useful lesson: scope small enough to actually ship.",
       "long_description": "A small vertical climber built over a weekend for a UC Merced game jam in 2022. It is here less as a technical flex and more as the first shipped artifact: a reminder that finishing a small loop teaches more than endlessly planning a bigger one.",
@@ -464,6 +478,7 @@
     },
     {
       "slug": "quick-autocorrect",
+      "year": 2025,
       "title": "Quick Autocorrect",
       "description": "An Obsidian plugin that cleans up repeated writing mistakes in place so note taking stays fast instead of becoming typo management.",
       "long_description": "A small community plugin for reducing friction while writing in Obsidian. It catches repeated misspellings, applies quick corrections, and keeps a personal dictionary for words Obsidian should stop fighting you on: a tiny version of the same pattern I like, cleaning a messy text stream into something easier to use.",
@@ -486,6 +501,7 @@
     },
     {
       "slug": "nutrifinder",
+      "year": 2022,
       "title": "NutriFinder",
       "description": "A restaurant menu filter that helps people with dietary constraints find viable meals without reading every item manually.",
       "long_description": "A small dietary search project with a practical pitch: pull in messy menu and nutrition information, normalize it enough to filter, and give people a cleaner way to decide what they can eat.",
@@ -508,6 +524,7 @@
     },
     {
       "slug": "spiral",
+      "year": 2022,
       "title": "Spiral Visualizer",
       "description": "A tiny queue visualizer that makes spiral growth and state changes easier to see than explain.",
       "long_description": "A compact teaching visualization for spiral growth using queued directions. The pitch is simple: when a system changes step by step, showing the state often teaches faster than another paragraph of explanation.",
@@ -531,22 +548,21 @@
     {
       "company": "Future Tilt",
       "logo": "6728de81b7cb2ef2a9b80a07_FUTURETILTLOGO.png",
-      "role": "Software Engineer",
+      "role": "Software Engineer (Part-time)",
       "duration": "Jul 2025 to Present",
       "location": "San Francisco",
       "details": [
-        "AI template builder: developed a React and FastAPI platform that converted campaign plans into editable Klaviyo compatible marketing emails, using AI generated copy and reusable email components to produce branded first drafts from designer maintained assets in Google Drive, reducing email preparation time by 40%.",
-        "Built an AWS Lambda and BigQuery alerting system that compared month to date campaign and flow revenue against the same date range from the prior year, posting daily Slack reports to surface seasonal underperformance across ecommerce clients."
+        "Developed an AI-powered email builder in React and FastAPI that turns campaign plans and design assets into editable Klaviyo templates. Built a context engine that applies account manager preferences, brand guidelines, and tone of voice. Preserved compatibility with Klaviyo\u2019s native editor by reverse-engineering undocumented API endpoints, reducing email creation time by 40%.",
+        "Worked with a data consultant to combine Shopify transactions and Klaviyo engagement data for 15+ ecommerce brands using Airbyte, AWS, and BigQuery. The pipeline processed 20M+ records and handled 100K+ daily inserts. It helped teams identify fast buyers, bargain shoppers, and regional buying patterns, and powered performance dashboards and automated Slack alerts."
       ],
       "tech": [
         "React",
         "FastAPI",
-        "BigQuery",
-        "AWS Lambda",
         "Klaviyo API",
-        "Slack API",
-        "Google OAuth",
-        "Docker"
+        "Airbyte",
+        "AWS Lambda",
+        "BigQuery",
+        "DynamoDB"
       ],
       "year": "2025",
       "show_year": false,
@@ -556,26 +572,34 @@
           "label": "Future Tilt",
           "image": "futuretilt.png"
         }
+      ],
+      "previous_roles": [
+        {
+          "role": "Software Engineering Intern",
+          "duration": "Jun 2025 to Aug 2025",
+          "details": [
+            "Built a one-click Google Sheets workflow that syncs campaign names, titles, audiences, and tags across Trello and Klaviyo. Account managers could make last-minute changes or cancel promotions in one place. Added DynamoDB checkpoints so jobs could resume after AWS Lambda timeouts, reducing manual campaign maintenance by 50%."
+          ]
+        }
       ]
     },
     {
       "company": "Superlinked (Series A)",
       "logo": "superlinked.png",
-      "role": "SIE Demo Software Developer (Contract)",
+      "role": "Contract Software Engineer",
       "duration": "Mar 2026 to May 2026",
-      "location": "San Francisco Bay Area \u00b7 Hybrid",
+      "location": "Remote",
       "details": [
-        "Developed a paid launch demo for Superlinked's SIE engine during early access, working with Valentin Marek and Eric Taylor to showcase explainable wine recommendations.",
-        "Built a RAG wine recommender that used Vivino data, small inference models, OCR, and text embeddings to surface similar wines with clearer reasoning.",
-        "Shipped a React UI and containerized Python monorepo in Docker, keeping OCR and embedding modules cleanly separated for documentation users."
+        "Developed a multimodal wine recommender for Superlinked\u2019s developer documentation. Users can search in natural language, adjust their preferences, or scan a wine label. Built the application with FastAPI, Next.js, and Superlinked SIE and packaged it with Docker.",
+        "Integrated lightweight local models for semantic search, embedding-based retrieval, and reranking. This reduced reliance on external language model APIs while keeping recommendations explainable and the deployment self-contained."
       ],
       "tech": [
         "Superlinked SIE",
-        "React",
+        "FastAPI",
+        "Next.js",
         "Python",
         "Docker",
-        "RAG",
-        "Small Models"
+        "OCR"
       ],
       "year": "2026",
       "show_year": true
@@ -605,8 +629,8 @@
     {
       "company": "Alaris Security (Pre seed)",
       "logo": "alaris.ico",
-      "role": "Junior Fullstack Engineer",
-      "duration": "Aug 2025 to Nov 2025",
+      "role": "Full Stack Engineer",
+      "duration": "Aug 2025 to Dec 2025",
       "location": "San Francisco",
       "visuals": [
         {
@@ -623,8 +647,9 @@
         }
       ],
       "details": [
-        "Resolved frontend and data consistency issues across an internal React platform, eliminating duplicate data displays, fixing UI rendering bugs, and establishing reusable patterns for frontend to backend communication.",
-        "Consolidated 50+ frontend database queries into typed tRPC procedures backed by Drizzle ORM, improving maintainability and reducing redundant data access across a Next.js + React monorepo."
+        "Worked on a six-person engineering team to build an AI-assisted triage system for security analysts. The system continuously analyzed logs from Elastic, CrowdStrike, and Microsoft Defender using PostgreSQL, regular expressions, and language models to flag suspicious activity for investigation.",
+        "Built an interactive NIS2 reporting interface with customer-specific PDF templates. Analysts could edit reports before export and hover over highlighted findings to inspect the supporting evidence and AI reasoning. The workflow reduced report generation time by 30%.",
+        "Consolidated 50+ frontend and backend database queries into typed tRPC procedures backed by Drizzle ORM. Replaced duplicate SQL queries with shared schemas across a Next.js and React monorepo."
       ],
       "tech": [
         "Next.js",
@@ -633,26 +658,6 @@
         "Drizzle ORM",
         "TypeScript",
         "PostgreSQL"
-      ],
-      "year": "2025",
-      "show_year": false
-    },
-    {
-      "company": "Future Tilt",
-      "logo": "6728de81b7cb2ef2a9b80a07_FUTURETILTLOGO.png",
-      "role": "Software Engineering Intern",
-      "duration": "Jun 2025 to Aug 2025",
-      "location": "San Francisco",
-      "details": [
-        "Engineered a campaign synchronization service using AWS Lambda, BigQuery, and webhook based APIs to coordinate campaign data across Trello, Klaviyo, and internal systems, reducing campaign maintenance overhead by 50%."
-      ],
-      "tech": [
-        "AWS Lambda",
-        "BigQuery",
-        "Klaviyo API",
-        "Trello API",
-        "Webhooks",
-        "Automation"
       ],
       "year": "2025",
       "show_year": false
@@ -676,21 +681,20 @@
     {
       "company": "USF Strategic Enrollment Management",
       "logo": "San-Francisco-Dons-Logo-2001.png",
-      "role": "Data Analyst / Web Intern",
+      "role": "Data & Web Intern",
       "duration": "Jul 2024 to Jul 2025",
       "location": "San Francisco",
       "details": [
-        "Conducted year over year exploratory analysis on 500,000+ prospect student records from SLATE, identifying macro enrollment trends and analyzing acceptance and declination rates by geography, finding that recruitment events where students from the same region met had significantly higher conversion rates.",
-        "Automated recurring website content updates for prospective students by building Python and Jinja2 templating workflows over a legacy SLATE hosted system running raw HTML and React, eliminating manual copy paste updates across enrollment marketing pages."
+        "Analyzed 500,000+ prospective student records in SLATE CRM and built a Python microservice to standardize recruitment event names. Admissions leaders used the results to compare events and identify regional enrollment trends.",
+        "Automated enrollment updates with a Python application that converted CSV exports into structured XML using Jinja2 templates, reducing manual update time by 40%."
       ],
       "tech": [
-        "Go",
+        "Python",
         "SQL",
         "Pandas",
         "SLATE",
         "Jinja2",
-        "React",
-        "Admissions Analytics"
+        "XML"
       ],
       "year": "2024",
       "show_year": false
@@ -715,7 +719,7 @@
       "show_year": true
     },
     {
-      "company": "UC Merced to SATAL",
+      "company": "UC Merced \u00b7 SATAL",
       "logo": "ucm_logo_rgb_m_3.60692d9749f2.png",
       "role": "Data Analyst Intern",
       "duration": "Aug 2023 to May 2024",
